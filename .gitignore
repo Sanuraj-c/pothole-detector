@@ -1,0 +1,5 @@
+venv/
+data/
+*.pt
+*.db
+__pycache__/
