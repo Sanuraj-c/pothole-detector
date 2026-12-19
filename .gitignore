@@ -3,3 +3,5 @@ data/
 *.pt
 *.db
 __pycache__/
+uploads/
+out.jpg
