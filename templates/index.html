@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoadWatch - Report road damage</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap bar">
+            <a class="logo" href="/">RoadWatch</a>
+            <nav>
+                <a href="#report">Report</a>
+                <a href="#map">Map</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <h1>Report road damage in seconds</h1>
+            <p>Upload or take a photo of a pothole or cracked road. The AI checks it, rates how severe it is and pins it
+                on the map.</p>
+        </section>
+
+        <section class="card" id="report">
+            <h2>Report a pothole</h2>
+            <div class="buttons">
+                <button type="button" class="btn primary" id="uploadBtn">Upload photo</button>
+                <button type="button" class="btn" id="cameraBtn">Take photo</button>
+            </div>
+            <input type="file" id="uploadInput" accept="image/*" hidden>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+            <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+            <div id="result" hidden>
+                <img id="resultImage" class="result-img" alt="Photo with detected damage marked">
+                <p id="severityBadge" class="badge"></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Confidence</th>
+                                <th>Size</th>
+                                <th>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="reportForm">
+                    <h3>Location</h3>
+                    <p id="locNote" class="hint"></p>
+                    <div class="grid2">
+                        <label>Latitude
+                            <input type="number" id="lat" step="any" min="-90" max="90" inputmode="decimal">
+                        </label>
+                        <label>Longitude
+                            <input type="number" id="lon" step="any" min="-180" max="180" inputmode="decimal">
+                        </label>
+                    </div>
+                    <button type="button" class="btn small" id="locBtn">Use my current location</button>
+
+                    <h3>Your details <span class="hint">(optional)</span></h3>
+                    <div class="grid2">
+                        <label>Name
+                            <input type="text" id="name" maxlength="80" autocomplete="name">
+                        </label>
+                        <label>Phone
+                            <input type="tel" id="phone" maxlength="20" autocomplete="tel">
+                        </label>
+                    </div>
+
+                    <button type="button" class="btn primary wide" id="submitBtn">Submit report</button>
+                </div>
+
+                <div id="done" hidden>
+                    <p class="success" id="doneMsg"></p>
+                    <button type="button" class="btn" id="againBtn">Report another</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="map">
+            <h2>Reported damage</h2>
+            <div class="chips">
+                <div class="chip"><strong id="statTotal">0</strong><span>Reports</span></div>
+                <div class="chip"><strong id="statProgress">0</strong><span>In progress</span></div>
+                <div class="chip"><strong id="statFixed">0</strong><span>Fixed</span></div>
+            </div>
+            <div id="mapBox" class="mapbox"></div>
+            <p class="legend">
+                <span><i class="dot high"></i>High</span>
+                <span><i class="dot medium"></i>Medium</span>
+                <span><i class="dot low"></i>Low</span>
+            </p>
+            <p id="mapEmpty" class="hint" hidden>No reports yet. Be the first to report road damage.</p>
+        </section>
+    </main>
+
+    <footer class="wrap foot">RoadWatch - AI-based road damage reporting</footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
